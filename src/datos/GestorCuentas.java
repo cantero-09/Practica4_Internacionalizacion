@@ -65,4 +65,9 @@ public class GestorCuentas {
 
         return true;
     }
+
+    public ArrayList<CuentaBancaria> obtenerCuentas() {
+        return new ArrayList<>(cuentas);
+    }
+
 }
