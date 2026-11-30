@@ -16,11 +16,9 @@ public class Main {
 
         try {
 
-            // Cargar las cuentas del archivo TSV
             ArrayList<CuentaBancaria> cuentasCargadas =
                     gestorDatos.cargarCuentas();
 
-            // Introducirlas en la colección en memoria
             for (CuentaBancaria cuenta : cuentasCargadas) {
                 gestorCuentas.altaCuenta(cuenta);
             }
@@ -30,7 +28,6 @@ public class Main {
                             + gestorCuentas.obtenerCuentas().size()
             );
 
-            // Guardar las cuentas actuales
             gestorDatos.guardarCuentas(
                     gestorCuentas.obtenerCuentas()
             );
