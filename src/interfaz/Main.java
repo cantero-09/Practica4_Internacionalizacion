@@ -4,8 +4,8 @@ import datos.GestorCuentas;
 import datos.GestorDatos;
 import modelo.CuentaBancaria;
 
+import javax.swing.*;
 import java.io.IOException;
-import java.util.ArrayList;
 
 public class Main {
 
@@ -16,33 +16,38 @@ public class Main {
 
         try {
 
-            ArrayList<CuentaBancaria> cuentasCargadas =
-                    gestorDatos.cargarCuentas();
+            for (CuentaBancaria cuenta :
+                    gestorDatos.cargarCuentas()) {
 
-            for (CuentaBancaria cuenta : cuentasCargadas) {
-                gestorCuentas.altaCuenta(cuenta);
+                if (!gestorCuentas.altaCuenta(cuenta)) {
+                    throw new IOException(
+                            "Se ha encontrado una cuenta duplicada."
+                    );
+                }
             }
-
-            System.out.println(
-                    "Cuentas cargadas: "
-                            + gestorCuentas.obtenerCuentas().size()
-            );
-
-            gestorDatos.guardarCuentas(
-                    gestorCuentas.obtenerCuentas()
-            );
-
-            System.out.println(
-                    "Cuentas guardadas correctamente."
-            );
 
         } catch (IOException e) {
 
-            System.err.println(
-                    "Error al gestionar el archivo TSV: "
-                            + e.getMessage()
+            JOptionPane.showMessageDialog(
+                    null,
+                    "Error al cargar las cuentas: "
+                            + e.getMessage(),
+                    "Error",
+                    JOptionPane.ERROR_MESSAGE
             );
+
+            return;
         }
+
+        SwingUtilities.invokeLater(() -> {
+
+            VentanaPrincipal ventana =
+                    new VentanaPrincipal(
+                            gestorCuentas,
+                            gestorDatos
+                    );
+
+            ventana.setVisible(true);
+        });
     }
 }
-
