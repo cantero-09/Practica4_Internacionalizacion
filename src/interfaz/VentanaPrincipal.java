@@ -97,7 +97,14 @@ public class VentanaPrincipal extends JFrame {
 
         });
 
+        opcionModificacion.addActionListener(e -> {
 
+            VentanaModificacion ventanaModificacion =
+                    new VentanaModificacion(this, gestorCuentas);
+
+            ventanaModificacion.setVisible(true);
+
+        });
 
         menuCuentas.add(opcionAlta);
         menuCuentas.add(opcionBaja);
