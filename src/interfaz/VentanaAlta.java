@@ -1,6 +1,7 @@
 package interfaz;
 
 import datos.GestorCuentas;
+import internacionalizacion.GestorIdiomas;
 import modelo.CuentaBancaria;
 
 import javax.swing.*;
@@ -9,6 +10,7 @@ import java.awt.*;
 public class VentanaAlta extends JDialog {
 
     private final GestorCuentas gestorCuentas;
+    private final GestorIdiomas gestorIdiomas;
 
     private JTextField campoNumCuenta;
     private JTextField campoSaldo;
@@ -16,11 +18,15 @@ public class VentanaAlta extends JDialog {
 
     public VentanaAlta(
             JFrame ventanaPrincipal,
-            GestorCuentas gestorCuentas) {
+            GestorCuentas gestorCuentas,
+            GestorIdiomas gestorIdiomas) {
 
-        super(ventanaPrincipal, "Alta de cuenta bancaria", true);
+        super(ventanaPrincipal, "", true);
 
         this.gestorCuentas = gestorCuentas;
+        this.gestorIdiomas = gestorIdiomas;
+
+        setTitle(gestorIdiomas.getTexto(11));
 
         setSize(420, 230);
         setResizable(false);
@@ -41,13 +47,13 @@ public class VentanaAlta extends JDialog {
         );
 
         JLabel etiquetaNumCuenta =
-                new JLabel("Número de cuenta:");
+                new JLabel(gestorIdiomas.getTexto(12));
 
         JLabel etiquetaSaldo =
-                new JLabel("Saldo:");
+                new JLabel(gestorIdiomas.getTexto(13));
 
         JLabel etiquetaTipoCuenta =
-                new JLabel("Tipo de cuenta:");
+                new JLabel(gestorIdiomas.getTexto(14));
 
         campoNumCuenta = new JTextField();
         campoSaldo = new JTextField();
@@ -66,8 +72,13 @@ public class VentanaAlta extends JDialog {
                 new FlowLayout(FlowLayout.RIGHT)
         );
 
-        JButton botonAceptar = new JButton("Aceptar");
-        JButton botonCancelar = new JButton("Cancelar");
+        JButton botonAceptar = new JButton(
+                gestorIdiomas.getTexto(15)
+        );
+
+        JButton botonCancelar = new JButton(
+                gestorIdiomas.getTexto(16)
+        );
 
         botonAceptar.addActionListener(e -> darAltaCuenta());
 
@@ -82,6 +93,7 @@ public class VentanaAlta extends JDialog {
         add(panelBotones, BorderLayout.SOUTH);
     }
 
+    // Realizar el alta de la cuenta
     private void darAltaCuenta() {
 
         String numCuenta =
@@ -93,20 +105,21 @@ public class VentanaAlta extends JDialog {
         String tipoCuenta =
                 campoTipoCuenta.getText().trim();
 
+        // Comprobar campos vacíos
         if (numCuenta.isEmpty()
                 || saldoTexto.isEmpty()
                 || tipoCuenta.isEmpty()) {
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Todos los campos son obligatorios.",
-                    "Error",
+            mostrarMensaje(
+                    gestorIdiomas.getTexto(17),
+                    gestorIdiomas.getTexto(22),
                     JOptionPane.ERROR_MESSAGE
             );
 
             return;
         }
 
+        // Convertir el saldo
         double saldo;
 
         try {
@@ -115,28 +128,28 @@ public class VentanaAlta extends JDialog {
 
         } catch (NumberFormatException e) {
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "El saldo debe ser un número válido.",
-                    "Error",
+            mostrarMensaje(
+                    gestorIdiomas.getTexto(18),
+                    gestorIdiomas.getTexto(22),
                     JOptionPane.ERROR_MESSAGE
             );
 
             return;
         }
 
+        // Crear la cuenta bancaria
         CuentaBancaria cuenta = new CuentaBancaria(
                 numCuenta,
                 saldo,
                 tipoCuenta
         );
 
+        // Intentar dar de alta
         if (gestorCuentas.altaCuenta(cuenta)) {
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Cuenta bancaria creada correctamente.",
-                    "Alta realizada",
+            mostrarMensaje(
+                    gestorIdiomas.getTexto(19),
+                    gestorIdiomas.getTexto(20),
                     JOptionPane.INFORMATION_MESSAGE
             );
 
@@ -144,12 +157,33 @@ public class VentanaAlta extends JDialog {
 
         } else {
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Ya existe una cuenta con ese número.",
-                    "Error",
+            mostrarMensaje(
+                    gestorIdiomas.getTexto(21),
+                    gestorIdiomas.getTexto(22),
                     JOptionPane.ERROR_MESSAGE
             );
         }
+    }
+
+    // Mostrar mensajes con el botón internacionalizado
+    private void mostrarMensaje(
+            String mensaje,
+            String titulo,
+            int tipo) {
+
+        Object[] botones = {
+                gestorIdiomas.getTexto(15)
+        };
+
+        JOptionPane.showOptionDialog(
+                this,
+                mensaje,
+                titulo,
+                JOptionPane.DEFAULT_OPTION,
+                tipo,
+                null,
+                botones,
+                botones[0]
+        );
     }
 }

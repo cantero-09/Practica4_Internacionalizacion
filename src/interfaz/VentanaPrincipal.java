@@ -94,7 +94,9 @@ public class VentanaPrincipal extends JFrame {
         opcionAlta.addActionListener(e -> {
 
             VentanaAlta ventana = new VentanaAlta(
-                    this, gestorCuentas
+                    this,
+                    gestorCuentas,
+                    gestorIdiomas
             );
 
             ventana.setVisible(true);
