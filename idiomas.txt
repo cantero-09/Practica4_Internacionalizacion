@@ -1,0 +1,101 @@
+2
+es
+45
+Español
+Gestión de cuentas bancarias
+Archivo
+Cuentas
+Idioma
+Salir
+Alta
+Baja
+Consulta
+Modificación
+Seleccione una operación del menú Cuentas
+Alta de cuenta bancaria
+Número de cuenta:
+Saldo:
+Tipo de cuenta:
+Aceptar
+Cancelar
+Todos los campos son obligatorios.
+El saldo debe ser un número válido.
+Cuenta bancaria creada correctamente.
+Alta realizada
+Ya existe una cuenta con ese número.
+Error
+Baja de cuenta bancaria
+Eliminar
+Debes introducir un número de cuenta.
+No existe ninguna cuenta con ese número.
+¿Deseas eliminar la cuenta {0}?
+Confirmar baja
+Sí
+No
+Cuenta bancaria eliminada correctamente.
+Baja realizada
+No se ha podido eliminar la cuenta.
+Consulta de cuenta bancaria
+Consultar
+Cerrar
+Modificación de cuenta bancaria
+Número de cuenta actual:
+Buscar
+Datos de la cuenta
+Guardar cambios
+Cuenta bancaria modificada correctamente.
+Modificación realizada
+No se ha podido modificar la cuenta.
+2
+./recursos/img/banderaEs.png
+./recursos/img/bienvenidaEs.png
+en
+45
+English
+Bank Account Management
+File
+Accounts
+Language
+Exit
+Add
+Delete
+Query
+Modify
+Select an operation from the Accounts menu
+Add bank account
+Account number:
+Balance:
+Account type:
+Accept
+Cancel
+All fields are required.
+The balance must be a valid number.
+Bank account created successfully.
+Add completed
+An account with that number already exists.
+Error
+Delete bank account
+Delete
+You must enter an account number.
+No account with that number exists.
+Do you want to delete account {0}?
+Confirm deletion
+Yes
+No
+Bank account deleted successfully.
+Deletion completed
+The account could not be deleted.
+Bank account query
+Query
+Close
+Modify bank account
+Current account number:
+Search
+Account data
+Save changes
+Bank account modified successfully.
+Modification completed
+The account could not be modified.
+2
+./recursos/img/banderaEn.png
+./recursos/img/bienvenidaEn.png
