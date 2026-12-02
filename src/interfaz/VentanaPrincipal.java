@@ -1,7 +1,9 @@
+
 package interfaz;
 
 import datos.GestorCuentas;
 import datos.GestorDatos;
+import internacionalizacion.GestorIdiomas;
 
 import javax.swing.*;
 import java.awt.*;
@@ -13,31 +15,46 @@ public class VentanaPrincipal extends JFrame {
 
     private final GestorCuentas gestorCuentas;
     private final GestorDatos gestorDatos;
+    private final GestorIdiomas gestorIdiomas;
+
+    // Menús
+    private JMenu menuArchivo;
+    private JMenu menuCuentas;
+    private JMenu menuIdioma;
+
+    // Opciones de los menús
+    private JMenuItem opcionSalir;
+    private JMenuItem opcionAlta;
+    private JMenuItem opcionBaja;
+    private JMenuItem opcionConsulta;
+    private JMenuItem opcionModificacion;
+
+    // Componentes visuales
+    private JLabel etiquetaBienvenida;
+    private JLabel etiquetaImagen;
+    private JLabel etiquetaBandera;
 
     public VentanaPrincipal(
             GestorCuentas gestorCuentas,
-            GestorDatos gestorDatos) {
+            GestorDatos gestorDatos,
+            GestorIdiomas gestorIdiomas) {
 
         this.gestorCuentas = gestorCuentas;
         this.gestorDatos = gestorDatos;
+        this.gestorIdiomas = gestorIdiomas;
 
-        // Configuración de la ventana principal
-        setTitle("Gestión de cuentas bancarias");
         setSize(700, 450);
         setLocationRelativeTo(null);
 
-        // Evitar cerrar sin guardar los datos
         setDefaultCloseOperation(
                 WindowConstants.DO_NOTHING_ON_CLOSE
         );
 
-        // Crear la barra de menús
         crearMenu();
-
-        // Crear el contenido central
         crearContenido();
+        actualizarIdioma();
 
-        // Gestionar el cierre de la ventana
+        // Guardar los datos al cerrar
         addWindowListener(new WindowAdapter() {
 
             @Override
@@ -47,93 +64,196 @@ public class VentanaPrincipal extends JFrame {
         });
     }
 
-    // Crear los menús de la aplicación
+    // Crear los menús
     private void crearMenu() {
 
         JMenuBar barraMenu = new JMenuBar();
 
+        menuArchivo = new JMenu();
+        menuCuentas = new JMenu();
+        menuIdioma = new JMenu();
+
+        opcionSalir = new JMenuItem();
+        opcionAlta = new JMenuItem();
+        opcionBaja = new JMenuItem();
+        opcionConsulta = new JMenuItem();
+        opcionModificacion = new JMenuItem();
+
         // Menú Archivo
-        JMenu menuArchivo = new JMenu("Archivo");
-
-        JMenuItem opcionSalir = new JMenuItem("Salir");
-
         opcionSalir.addActionListener(e -> guardarYCerrar());
 
         menuArchivo.add(opcionSalir);
 
         // Menú Cuentas
-        JMenu menuCuentas = new JMenu("Cuentas");
-
-        JMenuItem opcionAlta = new JMenuItem("Alta");
-        JMenuItem opcionBaja = new JMenuItem("Baja");
-        JMenuItem opcionConsulta = new JMenuItem("Consulta");
-        JMenuItem opcionModificacion =
-                new JMenuItem("Modificación");
-
-        opcionAlta.addActionListener(e -> {
-
-            VentanaAlta ventanaAlta =
-                    new VentanaAlta(this, gestorCuentas);
-
-            ventanaAlta.setVisible(true);
-
-        });
-
-        opcionBaja.addActionListener(e -> {
-
-            VentanaBaja ventanaBaja =
-                    new VentanaBaja(this, gestorCuentas);
-
-            ventanaBaja.setVisible(true);
-
-        });
-
-        opcionConsulta.addActionListener(e -> {
-
-            VentanaConsulta ventanaConsulta =
-                    new VentanaConsulta(this, gestorCuentas);
-
-            ventanaConsulta.setVisible(true);
-
-        });
-
-        opcionModificacion.addActionListener(e -> {
-
-            VentanaModificacion ventanaModificacion =
-                    new VentanaModificacion(this, gestorCuentas);
-
-            ventanaModificacion.setVisible(true);
-
-        });
-
         menuCuentas.add(opcionAlta);
         menuCuentas.add(opcionBaja);
         menuCuentas.add(opcionConsulta);
         menuCuentas.add(opcionModificacion);
 
-        // Incorporar los menús a la barra
+        // Acciones de las operaciones
+        opcionAlta.addActionListener(e -> {
+
+            VentanaAlta ventana = new VentanaAlta(
+                    this, gestorCuentas
+            );
+
+            ventana.setVisible(true);
+        });
+
+        opcionBaja.addActionListener(e -> {
+
+            VentanaBaja ventana = new VentanaBaja(
+                    this, gestorCuentas
+            );
+
+            ventana.setVisible(true);
+        });
+
+        opcionConsulta.addActionListener(e -> {
+
+            VentanaConsulta ventana = new VentanaConsulta(
+                    this, gestorCuentas
+            );
+
+            ventana.setVisible(true);
+        });
+
+        opcionModificacion.addActionListener(e -> {
+
+            VentanaModificacion ventana =
+                    new VentanaModificacion(
+                            this, gestorCuentas
+                    );
+
+            ventana.setVisible(true);
+        });
+
         barraMenu.add(menuArchivo);
         barraMenu.add(menuCuentas);
+        barraMenu.add(menuIdioma);
 
         setJMenuBar(barraMenu);
     }
 
-    // Crear el contenido central
+    // Crear el contenido central de la ventana
     private void crearContenido() {
 
         JPanel panelPrincipal = new JPanel(new BorderLayout());
 
-        JLabel mensaje = new JLabel(
-                "Seleccione una operación del menú Cuentas",
+        // Bandera del idioma activo
+        etiquetaBandera = new JLabel();
+
+        JPanel panelSuperior = new JPanel(
+                new FlowLayout(FlowLayout.RIGHT)
+        );
+
+        panelSuperior.add(etiquetaBandera);
+
+        // Imagen de bienvenida
+        etiquetaImagen = new JLabel();
+        etiquetaImagen.setHorizontalAlignment(
                 SwingConstants.CENTER
         );
 
-        panelPrincipal.add(mensaje, BorderLayout.CENTER);
+        // Texto de bienvenida
+        etiquetaBienvenida = new JLabel(
+                "",
+                SwingConstants.CENTER
+        );
+
+        JPanel panelCentral = new JPanel(new BorderLayout());
+
+        panelCentral.add(etiquetaImagen, BorderLayout.CENTER);
+        panelCentral.add(etiquetaBienvenida, BorderLayout.SOUTH);
+
+        panelPrincipal.add(panelSuperior, BorderLayout.NORTH);
+        panelPrincipal.add(panelCentral, BorderLayout.CENTER);
 
         add(panelPrincipal);
     }
 
-    // Guardar los registros antes de cerrar
+    // Actualizar los elementos según el idioma seleccionado
+    private void actualizarIdioma() {
+
+        setTitle(gestorIdiomas.getTexto(1));
+
+        menuArchivo.setText(gestorIdiomas.getTexto(2));
+        menuCuentas.setText(gestorIdiomas.getTexto(3));
+        menuIdioma.setText(gestorIdiomas.getTexto(4));
+
+        opcionSalir.setText(gestorIdiomas.getTexto(5));
+
+        opcionAlta.setText(gestorIdiomas.getTexto(6));
+        opcionBaja.setText(gestorIdiomas.getTexto(7));
+        opcionConsulta.setText(gestorIdiomas.getTexto(8));
+
+        opcionModificacion.setText(
+                gestorIdiomas.getTexto(9)
+        );
+
+        etiquetaBienvenida.setText(
+                gestorIdiomas.getTexto(10)
+        );
+
+        // Actualizar las opciones del menú Idioma
+        actualizarMenuIdiomas();
+
+        // Actualizar las imágenes
+        actualizarImagenes();
+    }
+
+    // Crear las opciones de idioma dinámicamente
+    private void actualizarMenuIdiomas() {
+
+        menuIdioma.removeAll();
+
+        for (int i = 0;
+             i < gestorIdiomas.getNumeroIdiomas();
+             i++) {
+
+            final int posicion = i;
+
+            JMenuItem opcionIdioma = new JMenuItem(
+                    gestorIdiomas.getTexto(i, 0)
+            );
+
+            opcionIdioma.addActionListener(e -> {
+
+                String codigo =
+                        gestorIdiomas.getCodigoIdioma(posicion);
+
+                if (gestorIdiomas.seleccionarIdioma(codigo)) {
+                    actualizarIdioma();
+                }
+            });
+
+            menuIdioma.add(opcionIdioma);
+        }
+    }
+
+    // Actualizar la bandera y la imagen internacionalizada
+    private void actualizarImagenes() {
+
+        try {
+
+            etiquetaBandera.setIcon(
+                    gestorIdiomas.getImagen(0)
+            );
+
+            etiquetaImagen.setIcon(
+                    gestorIdiomas.getImagen(1)
+            );
+
+        } catch (IOException e) {
+
+            System.err.println(
+                    "Error al cargar las imágenes: "
+                            + e.getMessage()
+            );
+        }
+    }
+
+    // Guardar los datos antes de cerrar
     private void guardarYCerrar() {
 
         try {
@@ -148,12 +268,10 @@ public class VentanaPrincipal extends JFrame {
 
             JOptionPane.showMessageDialog(
                     this,
-                    "No se pudieron guardar los datos: "
-                            + e.getMessage(),
+                    e.getMessage(),
                     "Error",
                     JOptionPane.ERROR_MESSAGE
             );
         }
     }
 }
-

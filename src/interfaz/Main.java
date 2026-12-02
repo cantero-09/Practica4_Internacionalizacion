@@ -2,6 +2,7 @@ package interfaz;
 
 import datos.GestorCuentas;
 import datos.GestorDatos;
+import internacionalizacion.GestorIdiomas;
 import modelo.CuentaBancaria;
 
 import javax.swing.*;
@@ -13,9 +14,11 @@ public class Main {
 
         GestorDatos gestorDatos = new GestorDatos();
         GestorCuentas gestorCuentas = new GestorCuentas();
+        GestorIdiomas gestorIdiomas;
 
         try {
 
+            // Cargar las cuentas bancarias
             for (CuentaBancaria cuenta :
                     gestorDatos.cargarCuentas()) {
 
@@ -26,12 +29,14 @@ public class Main {
                 }
             }
 
+            // Cargar los idiomas
+            gestorIdiomas = new GestorIdiomas("idiomas.txt");
+
         } catch (IOException e) {
 
             JOptionPane.showMessageDialog(
                     null,
-                    "Error al cargar las cuentas: "
-                            + e.getMessage(),
+                    e.getMessage(),
                     "Error",
                     JOptionPane.ERROR_MESSAGE
             );
@@ -39,12 +44,16 @@ public class Main {
             return;
         }
 
+        // Iniciar la aplicación gráfica
+        GestorIdiomas idiomasFinal = gestorIdiomas;
+
         SwingUtilities.invokeLater(() -> {
 
             VentanaPrincipal ventana =
                     new VentanaPrincipal(
                             gestorCuentas,
-                            gestorDatos
+                            gestorDatos,
+                            idiomasFinal
                     );
 
             ventana.setVisible(true);
