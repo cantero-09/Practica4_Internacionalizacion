@@ -1,6 +1,7 @@
 package interfaz;
 
 import datos.GestorCuentas;
+import internacionalizacion.GestorIdiomas;
 import modelo.CuentaBancaria;
 
 import javax.swing.*;
@@ -9,6 +10,7 @@ import java.awt.*;
 public class VentanaModificacion extends JDialog {
 
     private final GestorCuentas gestorCuentas;
+    private final GestorIdiomas gestorIdiomas;
 
     private JTextField campoBusqueda;
     private JTextField campoNumCuenta;
@@ -22,15 +24,15 @@ public class VentanaModificacion extends JDialog {
 
     public VentanaModificacion(
             JFrame ventanaPrincipal,
-            GestorCuentas gestorCuentas) {
+            GestorCuentas gestorCuentas,
+            GestorIdiomas gestorIdiomas) {
 
-        super(
-                ventanaPrincipal,
-                "Modificación de cuenta bancaria",
-                true
-        );
+        super(ventanaPrincipal, "", true);
 
         this.gestorCuentas = gestorCuentas;
+        this.gestorIdiomas = gestorIdiomas;
+
+        setTitle(gestorIdiomas.getTexto(37));
 
         setSize(480, 290);
         setResizable(false);
@@ -51,11 +53,13 @@ public class VentanaModificacion extends JDialog {
         JPanel panelBusqueda = new JPanel(new BorderLayout(8, 0));
 
         JLabel etiquetaBusqueda =
-                new JLabel("Número de cuenta actual:");
+                new JLabel(gestorIdiomas.getTexto(38));
 
         campoBusqueda = new JTextField();
 
-        botonBuscar = new JButton("Buscar");
+        botonBuscar = new JButton(
+                gestorIdiomas.getTexto(39)
+        );
 
         botonBuscar.addActionListener(e -> buscarCuenta());
 
@@ -68,17 +72,19 @@ public class VentanaModificacion extends JDialog {
         );
 
         panelDatos.setBorder(
-                BorderFactory.createTitledBorder("Datos de la cuenta")
+                BorderFactory.createTitledBorder(
+                        gestorIdiomas.getTexto(40)
+                )
         );
 
         JLabel etiquetaNumCuenta =
-                new JLabel("Número de cuenta:");
+                new JLabel(gestorIdiomas.getTexto(12));
 
         JLabel etiquetaSaldo =
-                new JLabel("Saldo:");
+                new JLabel(gestorIdiomas.getTexto(13));
 
         JLabel etiquetaTipoCuenta =
-                new JLabel("Tipo de cuenta:");
+                new JLabel(gestorIdiomas.getTexto(14));
 
         campoNumCuenta = new JTextField();
         campoSaldo = new JTextField();
@@ -99,8 +105,13 @@ public class VentanaModificacion extends JDialog {
                 new FlowLayout(FlowLayout.RIGHT)
         );
 
-        botonGuardar = new JButton("Guardar cambios");
-        JButton botonCancelar = new JButton("Cancelar");
+        botonGuardar = new JButton(
+                gestorIdiomas.getTexto(41)
+        );
+
+        JButton botonCancelar = new JButton(
+                gestorIdiomas.getTexto(16)
+        );
 
         botonGuardar.setEnabled(false);
 
@@ -111,7 +122,9 @@ public class VentanaModificacion extends JDialog {
         panelBotones.add(botonGuardar);
         panelBotones.add(botonCancelar);
 
-        JPanel panelCentral = new JPanel(new BorderLayout(10, 10));
+        JPanel panelCentral = new JPanel(
+                new BorderLayout(10, 10)
+        );
 
         panelCentral.add(panelBusqueda, BorderLayout.NORTH);
         panelCentral.add(panelDatos, BorderLayout.CENTER);
@@ -128,10 +141,9 @@ public class VentanaModificacion extends JDialog {
 
         if (numCuenta.isEmpty()) {
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Debes introducir un número de cuenta.",
-                    "Error",
+            mostrarMensaje(
+                    gestorIdiomas.getTexto(25),
+                    gestorIdiomas.getTexto(22),
                     JOptionPane.ERROR_MESSAGE
             );
 
@@ -153,10 +165,9 @@ public class VentanaModificacion extends JDialog {
 
             botonGuardar.setEnabled(false);
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "No existe ninguna cuenta con ese número.",
-                    "Error",
+            mostrarMensaje(
+                    gestorIdiomas.getTexto(26),
+                    gestorIdiomas.getTexto(22),
                     JOptionPane.ERROR_MESSAGE
             );
 
@@ -207,10 +218,9 @@ public class VentanaModificacion extends JDialog {
                 || nuevoSaldoTexto.isEmpty()
                 || nuevoTipoCuenta.isEmpty()) {
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Todos los campos son obligatorios.",
-                    "Error",
+            mostrarMensaje(
+                    gestorIdiomas.getTexto(17),
+                    gestorIdiomas.getTexto(22),
                     JOptionPane.ERROR_MESSAGE
             );
 
@@ -225,10 +235,9 @@ public class VentanaModificacion extends JDialog {
 
         } catch (NumberFormatException e) {
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "El saldo debe ser un número válido.",
-                    "Error",
+            mostrarMensaje(
+                    gestorIdiomas.getTexto(18),
+                    gestorIdiomas.getTexto(22),
                     JOptionPane.ERROR_MESSAGE
             );
 
@@ -241,10 +250,9 @@ public class VentanaModificacion extends JDialog {
         if (otraCuenta != null
                 && !nuevoNumCuenta.equals(numCuentaActual)) {
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Ya existe una cuenta con ese número.",
-                    "Error",
+            mostrarMensaje(
+                    gestorIdiomas.getTexto(21),
+                    gestorIdiomas.getTexto(22),
                     JOptionPane.ERROR_MESSAGE
             );
 
@@ -260,10 +268,9 @@ public class VentanaModificacion extends JDialog {
 
         if (resultado) {
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Cuenta bancaria modificada correctamente.",
-                    "Modificación realizada",
+            mostrarMensaje(
+                    gestorIdiomas.getTexto(42),
+                    gestorIdiomas.getTexto(43),
                     JOptionPane.INFORMATION_MESSAGE
             );
 
@@ -271,12 +278,32 @@ public class VentanaModificacion extends JDialog {
 
         } else {
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "No se ha podido modificar la cuenta.",
-                    "Error",
+            mostrarMensaje(
+                    gestorIdiomas.getTexto(44),
+                    gestorIdiomas.getTexto(22),
                     JOptionPane.ERROR_MESSAGE
             );
         }
+    }
+
+    private void mostrarMensaje(
+            String mensaje,
+            String titulo,
+            int tipo) {
+
+        Object[] botones = {
+                gestorIdiomas.getTexto(15)
+        };
+
+        JOptionPane.showOptionDialog(
+                this,
+                mensaje,
+                titulo,
+                JOptionPane.DEFAULT_OPTION,
+                tipo,
+                null,
+                botones,
+                botones[0]
+        );
     }
 }

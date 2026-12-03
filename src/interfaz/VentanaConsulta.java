@@ -1,7 +1,7 @@
-
 package interfaz;
 
 import datos.GestorCuentas;
+import internacionalizacion.GestorIdiomas;
 import modelo.CuentaBancaria;
 
 import javax.swing.*;
@@ -10,6 +10,7 @@ import java.awt.*;
 public class VentanaConsulta extends JDialog {
 
     private final GestorCuentas gestorCuentas;
+    private final GestorIdiomas gestorIdiomas;
 
     private JTextField campoNumCuenta;
     private JTextField campoSaldo;
@@ -17,13 +18,16 @@ public class VentanaConsulta extends JDialog {
 
     public VentanaConsulta(
             JFrame ventanaPrincipal,
-            GestorCuentas gestorCuentas) {
+            GestorCuentas gestorCuentas,
+            GestorIdiomas gestorIdiomas) {
 
-        super(ventanaPrincipal, "Consulta de cuenta bancaria", true);
+        super(ventanaPrincipal, "", true);
 
         this.gestorCuentas = gestorCuentas;
+        this.gestorIdiomas = gestorIdiomas;
 
-        // Configuración de la ventana
+        setTitle(gestorIdiomas.getTexto(34));
+
         setSize(430, 230);
         setResizable(false);
         setLocationRelativeTo(ventanaPrincipal);
@@ -32,7 +36,6 @@ public class VentanaConsulta extends JDialog {
         crearFormulario();
     }
 
-    // Crear los componentes de la ventana
     private void crearFormulario() {
 
         JPanel panelFormulario = new JPanel(
@@ -43,15 +46,15 @@ public class VentanaConsulta extends JDialog {
                 BorderFactory.createEmptyBorder(15, 15, 10, 15)
         );
 
-        // Etiquetas
+        // Etiquetas traducidas
         JLabel etiquetaNumCuenta =
-                new JLabel("Número de cuenta:");
+                new JLabel(gestorIdiomas.getTexto(12));
 
         JLabel etiquetaSaldo =
-                new JLabel("Saldo:");
+                new JLabel(gestorIdiomas.getTexto(13));
 
         JLabel etiquetaTipoCuenta =
-                new JLabel("Tipo de cuenta:");
+                new JLabel(gestorIdiomas.getTexto(14));
 
         // Campos de texto
         campoNumCuenta = new JTextField();
@@ -77,8 +80,13 @@ public class VentanaConsulta extends JDialog {
                 new FlowLayout(FlowLayout.RIGHT)
         );
 
-        JButton botonConsultar = new JButton("Consultar");
-        JButton botonCerrar = new JButton("Cerrar");
+        JButton botonConsultar = new JButton(
+                gestorIdiomas.getTexto(35)
+        );
+
+        JButton botonCerrar = new JButton(
+                gestorIdiomas.getTexto(36)
+        );
 
         botonConsultar.addActionListener(e -> consultarCuenta());
 
@@ -107,10 +115,9 @@ public class VentanaConsulta extends JDialog {
         // Comprobar que se ha introducido un número
         if (numCuenta.isEmpty()) {
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Debes introducir un número de cuenta.",
-                    "Error",
+            mostrarMensaje(
+                    gestorIdiomas.getTexto(25),
+                    gestorIdiomas.getTexto(22),
                     JOptionPane.ERROR_MESSAGE
             );
 
@@ -124,10 +131,9 @@ public class VentanaConsulta extends JDialog {
         // Comprobar si existe
         if (cuenta == null) {
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "No existe ninguna cuenta con ese número.",
-                    "Error",
+            mostrarMensaje(
+                    gestorIdiomas.getTexto(26),
+                    gestorIdiomas.getTexto(22),
                     JOptionPane.ERROR_MESSAGE
             );
 
@@ -141,6 +147,28 @@ public class VentanaConsulta extends JDialog {
 
         campoTipoCuenta.setText(
                 cuenta.getTipoCuenta()
+        );
+    }
+
+    // Mostrar mensajes con el botón traducido
+    private void mostrarMensaje(
+            String mensaje,
+            String titulo,
+            int tipo) {
+
+        Object[] botones = {
+                gestorIdiomas.getTexto(15)
+        };
+
+        JOptionPane.showOptionDialog(
+                this,
+                mensaje,
+                titulo,
+                JOptionPane.DEFAULT_OPTION,
+                tipo,
+                null,
+                botones,
+                botones[0]
         );
     }
 }

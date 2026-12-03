@@ -1,6 +1,7 @@
 package interfaz;
 
 import datos.GestorCuentas;
+import internacionalizacion.GestorIdiomas;
 
 import javax.swing.*;
 import java.awt.*;
@@ -8,16 +9,21 @@ import java.awt.*;
 public class VentanaBaja extends JDialog {
 
     private final GestorCuentas gestorCuentas;
+    private final GestorIdiomas gestorIdiomas;
 
     private JTextField campoNumCuenta;
 
     public VentanaBaja(
             JFrame ventanaPrincipal,
-            GestorCuentas gestorCuentas) {
+            GestorCuentas gestorCuentas,
+            GestorIdiomas gestorIdiomas) {
 
-        super(ventanaPrincipal, "Baja de cuenta bancaria", true);
+        super(ventanaPrincipal, "", true);
 
         this.gestorCuentas = gestorCuentas;
+        this.gestorIdiomas = gestorIdiomas;
+
+        setTitle(gestorIdiomas.getTexto(23));
 
         setSize(400, 150);
         setResizable(false);
@@ -38,7 +44,7 @@ public class VentanaBaja extends JDialog {
         );
 
         JLabel etiquetaNumCuenta =
-                new JLabel("Número de cuenta:");
+                new JLabel(gestorIdiomas.getTexto(12));
 
         campoNumCuenta = new JTextField();
 
@@ -49,8 +55,13 @@ public class VentanaBaja extends JDialog {
                 new FlowLayout(FlowLayout.RIGHT)
         );
 
-        JButton botonEliminar = new JButton("Eliminar");
-        JButton botonCancelar = new JButton("Cancelar");
+        JButton botonEliminar = new JButton(
+                gestorIdiomas.getTexto(24)
+        );
+
+        JButton botonCancelar = new JButton(
+                gestorIdiomas.getTexto(16)
+        );
 
         botonEliminar.addActionListener(e -> eliminarCuenta());
 
@@ -71,10 +82,9 @@ public class VentanaBaja extends JDialog {
 
         if (numCuenta.isEmpty()) {
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Debes introducir un número de cuenta.",
-                    "Error",
+            mostrarMensaje(
+                    gestorIdiomas.getTexto(25),
+                    gestorIdiomas.getTexto(22),
                     JOptionPane.ERROR_MESSAGE
             );
 
@@ -83,34 +93,43 @@ public class VentanaBaja extends JDialog {
 
         if (gestorCuentas.consultarCuenta(numCuenta) == null) {
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "No existe ninguna cuenta con ese número.",
-                    "Error",
+            mostrarMensaje(
+                    gestorIdiomas.getTexto(26),
+                    gestorIdiomas.getTexto(22),
                     JOptionPane.ERROR_MESSAGE
             );
 
             return;
         }
 
-        int respuesta = JOptionPane.showConfirmDialog(
+        String mensajeConfirmacion =
+                gestorIdiomas.getTexto(27).replace("{0}", numCuenta);
+
+        Object[] botones = {
+                gestorIdiomas.getTexto(29),
+                gestorIdiomas.getTexto(30)
+        };
+
+        int respuesta = JOptionPane.showOptionDialog(
                 this,
-                "¿Deseas eliminar la cuenta " + numCuenta + "?",
-                "Confirmar baja",
-                JOptionPane.YES_NO_OPTION,
-                JOptionPane.QUESTION_MESSAGE
+                mensajeConfirmacion,
+                gestorIdiomas.getTexto(28),
+                JOptionPane.DEFAULT_OPTION,
+                JOptionPane.QUESTION_MESSAGE,
+                null,
+                botones,
+                botones[0]
         );
 
-        if (respuesta != JOptionPane.YES_OPTION) {
+        if (respuesta != 0) {
             return;
         }
 
         if (gestorCuentas.bajaCuenta(numCuenta)) {
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Cuenta bancaria eliminada correctamente.",
-                    "Baja realizada",
+            mostrarMensaje(
+                    gestorIdiomas.getTexto(31),
+                    gestorIdiomas.getTexto(32),
                     JOptionPane.INFORMATION_MESSAGE
             );
 
@@ -118,12 +137,32 @@ public class VentanaBaja extends JDialog {
 
         } else {
 
-            JOptionPane.showMessageDialog(
-                    this,
-                    "No se ha podido eliminar la cuenta.",
-                    "Error",
+            mostrarMensaje(
+                    gestorIdiomas.getTexto(33),
+                    gestorIdiomas.getTexto(22),
                     JOptionPane.ERROR_MESSAGE
             );
         }
+    }
+
+    private void mostrarMensaje(
+            String mensaje,
+            String titulo,
+            int tipo) {
+
+        Object[] botones = {
+                gestorIdiomas.getTexto(15)
+        };
+
+        JOptionPane.showOptionDialog(
+                this,
+                mensaje,
+                titulo,
+                JOptionPane.DEFAULT_OPTION,
+                tipo,
+                null,
+                botones,
+                botones[0]
+        );
     }
 }

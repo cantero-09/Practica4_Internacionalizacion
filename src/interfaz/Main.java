@@ -16,47 +16,93 @@ public class Main {
         GestorCuentas gestorCuentas = new GestorCuentas();
         GestorIdiomas gestorIdiomas;
 
+        // Cargar el sistema de internacionalización
         try {
 
-            // Cargar las cuentas bancarias
-            for (CuentaBancaria cuenta :
-                    gestorDatos.cargarCuentas()) {
-
-                if (!gestorCuentas.altaCuenta(cuenta)) {
-                    throw new IOException(
-                            "Se ha encontrado una cuenta duplicada."
-                    );
-                }
-            }
-
-            // Cargar los idiomas
             gestorIdiomas = new GestorIdiomas("idiomas.txt");
 
         } catch (IOException e) {
 
-            JOptionPane.showMessageDialog(
+            // No es posible utilizar la internacionalización
+            // si no se puede cargar el propio archivo de idiomas.
+            Object[] botones = {"Aceptar"};
+
+            JOptionPane.showOptionDialog(
                     null,
-                    e.getMessage(),
+                    "No se ha podido cargar el archivo de idiomas.",
                     "Error",
-                    JOptionPane.ERROR_MESSAGE
+                    JOptionPane.DEFAULT_OPTION,
+                    JOptionPane.ERROR_MESSAGE,
+                    null,
+                    botones,
+                    botones[0]
+            );
+
+            return;
+        }
+
+        // Cargar las cuentas bancarias
+        try {
+
+            for (CuentaBancaria cuenta :
+                    gestorDatos.cargarCuentas()) {
+
+                if (!gestorCuentas.altaCuenta(cuenta)) {
+
+                    mostrarMensaje(
+                            gestorIdiomas.getTexto(21),
+                            gestorIdiomas.getTexto(22),
+                            gestorIdiomas
+                    );
+
+                    return;
+                }
+            }
+
+        } catch (IOException e) {
+
+            mostrarMensaje(
+                    gestorIdiomas.getTexto(45),
+                    gestorIdiomas.getTexto(22),
+                    gestorIdiomas
             );
 
             return;
         }
 
         // Iniciar la aplicación gráfica
-        GestorIdiomas idiomasFinal = gestorIdiomas;
-
         SwingUtilities.invokeLater(() -> {
 
             VentanaPrincipal ventana =
                     new VentanaPrincipal(
                             gestorCuentas,
                             gestorDatos,
-                            idiomasFinal
+                            gestorIdiomas
                     );
 
             ventana.setVisible(true);
         });
+    }
+
+    // Mostrar mensajes utilizando el idioma seleccionado
+    private static void mostrarMensaje(
+            String mensaje,
+            String titulo,
+            GestorIdiomas gestorIdiomas) {
+
+        Object[] botones = {
+                gestorIdiomas.getTexto(15)
+        };
+
+        JOptionPane.showOptionDialog(
+                null,
+                mensaje,
+                titulo,
+                JOptionPane.DEFAULT_OPTION,
+                JOptionPane.ERROR_MESSAGE,
+                null,
+                botones,
+                botones[0]
+        );
     }
 }

@@ -1,6 +1,6 @@
-2
+3
 es
-45
+46
 Español
 Gestión de cuentas bancarias
 Archivo
@@ -46,11 +46,12 @@ Guardar cambios
 Cuenta bancaria modificada correctamente.
 Modificación realizada
 No se ha podido modificar la cuenta.
+No se han podido cargar los datos de las cuentas.
 2
 ./recursos/img/banderaEs.png
 ./recursos/img/bienvenidaEs.png
 en
-45
+46
 English
 Bank Account Management
 File
@@ -96,6 +97,58 @@ Save changes
 Bank account modified successfully.
 Modification completed
 The account could not be modified.
+Could not load the account data.
+2
+./recursos/img/banderaEn.png
+./recursos/img/bienvenidaEn.png
+fr
+46
+Français
+Gestion des comptes bancaires
+Fichier
+Comptes
+Langue
+Quitter
+Ajouter
+Supprimer
+Consulter
+Modifier
+Sélectionnez une opération dans le menu Comptes
+Ajouter un compte bancaire
+Numéro de compte:
+Solde:
+Type de compte:
+Accepter
+Annuler
+Tous les champs sont obligatoires.
+Le solde doit être un nombre valide.
+Compte bancaire créé avec succès.
+Ajout effectué
+Un compte avec ce numéro existe déjà.
+Erreur
+Supprimer un compte bancaire
+Supprimer
+Vous devez saisir un numéro de compte.
+Aucun compte ne possède ce numéro.
+Voulez-vous supprimer le compte {0} ?
+Confirmation de suppression
+Oui
+Non
+Compte bancaire supprimé avec succès.
+Suppression effectuée
+Impossible de supprimer le compte.
+Consultation d'un compte bancaire
+Consulter
+Fermer
+Modification d'un compte bancaire
+Numéro de compte actuel:
+Rechercher
+Données du compte
+Enregistrer les modifications
+Compte bancaire modifié avec succès.
+Modification effectuée
+Impossible de modifier le compte.
+Impossible de charger les données des comptes.
 2
 ./recursos/img/banderaEn.png
 ./recursos/img/bienvenidaEn.png

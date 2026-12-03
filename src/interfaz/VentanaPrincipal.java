@@ -105,7 +105,7 @@ public class VentanaPrincipal extends JFrame {
         opcionBaja.addActionListener(e -> {
 
             VentanaBaja ventana = new VentanaBaja(
-                    this, gestorCuentas
+                    this, gestorCuentas, gestorIdiomas
             );
 
             ventana.setVisible(true);
@@ -114,7 +114,7 @@ public class VentanaPrincipal extends JFrame {
         opcionConsulta.addActionListener(e -> {
 
             VentanaConsulta ventana = new VentanaConsulta(
-                    this, gestorCuentas
+                    this, gestorCuentas, gestorIdiomas
             );
 
             ventana.setVisible(true);
@@ -124,7 +124,7 @@ public class VentanaPrincipal extends JFrame {
 
             VentanaModificacion ventana =
                     new VentanaModificacion(
-                            this, gestorCuentas
+                            this, gestorCuentas, gestorIdiomas
                     );
 
             ventana.setVisible(true);
